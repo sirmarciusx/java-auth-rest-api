@@ -1,0 +1,29 @@
+# Build
+/target/
+
+# IDEs
+/.idea/
+/.vscode/
+*.iml
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Arquivos temporários
+*.tmp
+*.swp
+
+# Banco de dados local
+*.h2.db
+
+# Arquivos de ambiente
+.env
+
+# Maven Wrapper
+mvnw
+mvnw.cmd
+/.mvn/
