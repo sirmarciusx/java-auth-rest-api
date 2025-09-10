@@ -104,5 +104,3 @@ Execute:
 ```
 mvn test
 ```
-# Cobertura (opcional futura): adicionar Jacoco plugin no pom.
-# java-auth-rest-api
