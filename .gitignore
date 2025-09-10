@@ -1,29 +1,95 @@
-# Build
-/target/
+############################################################
+# BUILD / DEPLOY ARTIFACTS
+############################################################
+# Maven / Gradle build outputs
+target/
+**/target/
+build/
+out/
+bin/
 
-# IDEs
-/.idea/
-/.vscode/
+# Packaged artifacts (normally produced inside target/ already)
+*.class
+*.jar
+*.war
+*.ear
+
+############################################################
+# IDE / EDITOR
+############################################################
+.idea/
+**/.idea/
+.vscode/
+**/.vscode/
 *.iml
+*.ipr
+*.iws
+*.launch
+.classpath
+.project
+.settings/
 
-# Sistema operacional
+############################################################
+# SISTEMA OPERACIONAL / MISC
+############################################################
 .DS_Store
 Thumbs.db
+ehthumbs.db
+Icon?
+*.orig
 
-# Logs
+############################################################
+# LOGS
+############################################################
+logs/
 *.log
+hs_err_pid*
+replay_pid*
 
-# Arquivos temporários
+############################################################
+# TEMPORÁRIOS / SWAP
+############################################################
 *.tmp
 *.swp
+*.swo
+*.bak
+*.cache
 
-# Banco de dados local
+############################################################
+# BANCO DE DADOS LOCAL
+############################################################
 *.h2.db
+*.mv.db
+*.trace.db
+data/
 
-# Arquivos de ambiente
+############################################################
+# AMBIENTE / SEGREDOS (crie variantes locais e não commite)
+############################################################
 .env
+.env.*
+!.env.example
+application-local.properties
+application-local.yml
+application-*.local.yml
+# (Mantenha application.properties versionado apenas sem segredos sensíveis)
 
-# Maven Wrapper
+############################################################
+# MAVEN WRAPPER (Considere versionar para portabilidade)
+############################################################
 mvnw
 mvnw.cmd
-/.mvn/
+.mvn/
+
+############################################################
+# JACOCO / COVERAGE (geralmente dentro de target, mas por segurança)
+############################################################
+coverage/
+**/jacoco.exec
+
+############################################################
+# OUTROS
+############################################################
+*.rej
+*.patch
+

@@ -18,6 +18,19 @@ Este projeto é uma API REST desenvolvida em Java com Spring Boot. Ela permite o
 	mvn spring-boot:run
 	```
 
+### Variáveis de Ambiente Importantes
+Defina antes de rodar (opcional, caso contrário valores default inseguros serão usados apenas para DEV):
+```
+export JWT_SECRET="coloque-um-segredo-forte"
+export JWT_EXPIRATION=3600000
+# Exemplo para apontar PostgreSQL em outro momento:
+# export DB_URL="jdbc:postgresql://localhost:5432/minha_base"
+# export DB_USERNAME=usuario
+# export DB_PASSWORD=senha
+```
+
+Também é possível copiar `application-local.properties.example` para `application-local.properties` (ignorados no git) e ajustar.
+
 
 ## Endpoints da API
 
@@ -71,9 +84,25 @@ Assim, apenas usuários autenticados conseguem acessar recursos protegidos.
 ## Banco de Dados
 Por padrão, usa H2 em memória. Configuração em `src/main/resources/application.properties`.
 
+Para usar PostgreSQL (exemplo futuro):
+```
+export DB_URL="jdbc:postgresql://localhost:5432/minha_base"
+export DB_USERNAME=meu_usuario
+export DB_PASSWORD=senha_forte
+```
+E adicionar a dependência do driver PostgreSQL no `pom.xml`:
+```
+<dependency>
+	<groupId>org.postgresql</groupId>
+	<artifactId>postgresql</artifactId>
+	<scope>runtime</scope>
+</dependency>
+```
+
 ## Testes
 Execute:
 ```
 mvn test
 ```
+# Cobertura (opcional futura): adicionar Jacoco plugin no pom.
 # java-auth-rest-api
